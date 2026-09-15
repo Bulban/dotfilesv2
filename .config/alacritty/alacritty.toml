@@ -1,17 +1,15 @@
-general.import = [ "~/.config/omarchy/current/theme/alacritty.toml" ]
-
 [env]
 TERM = "xterm-256color"
 
 [terminal]
 osc52 = "CopyPaste"
-shell = { program = "/usr/bin/fish", args = ["-l"]}
+shell = { program = "/opt/homebrew/bin/fish" }
 
 [font]
 normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
 bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
 italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
-size = 11
+size = 14
 
 [window]
 padding.x = 14
@@ -22,8 +20,54 @@ decorations = "None"
 bindings = [
 { key = "Insert", mods = "Shift", action = "Paste" },
 { key = "Insert", mods = "Control", action = "Copy" },
-# Send Shift+Return as CSI-u so TUIs can distinguish it from Return without treating it as Alt+Return.
-{ key = "Return", mods = "Shift", chars = "\u001B[13;2u" },
-# Legacy encoding sends Alt+Shift+Return the same as Alt+Return; send CSI-u so tmux can match M-S-Enter.
-{ key = "Return", mods = "Alt|Shift", chars = "\u001B[13;4u" }
+{ key = "Return", mods = "Shift", chars = "\u001B\r" }
 ]
+
+# Theme
+[colors.primary]
+background = "#1a1b26"
+foreground = "#a9b1d6"
+
+[colors.cursor]
+text = "#1a1b26"
+cursor = "#c0caf5"
+
+[colors.vi_mode_cursor]
+text = "#1a1b26"
+cursor = "#c0caf5"
+
+[colors.search.matches]
+foreground = "#1a1b26"
+background = "#e0af68"
+
+[colors.search.focused_match]
+foreground = "#1a1b26"
+background = "#f7768e"
+
+[colors.footer_bar]
+foreground = "#1a1b26"
+background = "#a9b1d6"
+
+[colors.selection]
+text = "#c0caf5"
+background = "#7aa2f7"
+
+[colors.normal]
+black = "#32344a"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#ad8ee6"
+cyan = "#449dab"
+white = "#787c99"
+
+[colors.bright]
+black = "#444b6a"
+red = "#ff7a93"
+green = "#b9f27c"
+yellow = "#ff9e64"
+blue = "#7da6ff"
+magenta = "#bb9af7"
+cyan = "#0db9d7"
+white = "#acb0d0"

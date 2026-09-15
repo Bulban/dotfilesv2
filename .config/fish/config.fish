@@ -4,6 +4,10 @@ if status is-interactive
 # Aliases 
 alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME/'
 
+if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv | source
+end
+
 # Other
 if command -q try
     # try init keys its output off $SHELL; force fish so it emits fish syntax
